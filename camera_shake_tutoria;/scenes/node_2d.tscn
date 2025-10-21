@@ -1,0 +1,54 @@
+[gd_scene load_steps=8 format=3 uid="uid://e7o8n6f2psb5"]
+
+[ext_resource type="Script" uid="uid://bk7qxanf7kg8t" path="res://scripts/character_body_2d.gd" id="1_4dvvg"]
+[ext_resource type="Texture2D" uid="uid://c5cyawp3lxejh" path="res://icon.svg" id="1_6e84v"]
+[ext_resource type="Script" uid="uid://krp1i64rl8wk" path="res://scripts/camera_2d.gd" id="3_rnjyy"]
+[ext_resource type="Script" uid="uid://ciye73rfxxt4a" path="res://scripts/area_2d.gd" id="4_4vge2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6e84v"]
+size = Vector2(126.969, 69)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4dvvg"]
+size = Vector2(120, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rnjyy"]
+size = Vector2(312, 45)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(1121, 618)
+scale = Vector2(22.5409, 0.700116)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D"]
+modulate = Color(0.93449, 0.506529, 1.92523e-07, 1)
+texture = ExtResource("1_6e84v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0.177464, -12.855)
+shape = SubResource("RectangleShape2D_6e84v")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." groups=["player"]]
+script = ExtResource("1_4dvvg")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
+texture = ExtResource("1_6e84v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+position = Vector2(-1, 26)
+shape = SubResource("RectangleShape2D_4dvvg")
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" groups=["camera"]]
+script = ExtResource("3_rnjyy")
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(341, 327)
+rotation = 1.57328
+script = ExtResource("4_4vge2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(146, 12.5)
+shape = SubResource("RectangleShape2D_rnjyy")
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
